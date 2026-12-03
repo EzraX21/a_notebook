@@ -1,7 +1,7 @@
 [project]
 name = "a-notebook"
 version = "0.1.0"
-description = "Add your description here"
+description = "基于 Django 的轻量级错题/知识点管理 Web 应用"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
@@ -10,3 +10,16 @@ dependencies = [
     "python-dotenv>=1.2.3",
 ]
 
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP", "SIM", "BLE"]
+# SIM112 建议把环境变量名改成大写，但 .env 里已经用 db_name / db_host 这类
+# 小写名，改名会让现有部署的配置失效，属于行为变更，不在这里做。
+ignore = ["E501", "BLE001", "UP006", "UP035", "UP045", "SIM112"]
+
+[tool.uv]
+# Django 项目，不打包成 wheel
+package = false
